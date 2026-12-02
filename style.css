@@ -1,0 +1,303 @@
+/* ===== Colors & basics ===== */
+:root {
+  --parchment: #f4ecd8;
+  --parchment-dark: #e8dcc0;
+  --ink: #2a2118;
+  --navy: #1c2b44;
+  --brass: #b08d3c;
+  --red: #8b2a1f;
+  --muted: #5e5240;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .brand {
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-weight: normal;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+h2::after {            /* small brass rule under each heading */
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--brass);
+  margin: 0.6rem auto 0;
+}
+h3 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+
+a { color: var(--red); }
+.center { text-align: center; }
+
+/* ===== Navigation ===== */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--navy);
+  border-bottom: 3px solid var(--brass);
+}
+#navbar .brand { color: var(--parchment); text-decoration: none; font-size: 1.4rem; }
+#navbar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0; padding: 0; }
+#navbar ul a { color: var(--parchment-dark); text-decoration: none; font-size: 1rem; }
+#navbar ul a:hover, #navbar ul a.current { color: var(--brass); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: min(85vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  background:
+    linear-gradient(rgba(20, 28, 44, 0.55), rgba(20, 28, 44, 0.75)),
+    url("images/guerriere.jpg") center / cover no-repeat;
+  color: var(--parchment);
+}
+.hero h1 { color: var(--parchment); font-size: clamp(2.6rem, 8vw, 5rem); margin: 0.2rem 0; }
+.hero .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin: 0; font-size: 0.95rem; }
+.hero .tagline { font-size: 1.35rem; font-style: italic; max-width: 640px; margin: 0.5rem auto 0; }
+.hero-credit { position: absolute; bottom: 0.5rem; right: 1rem; margin: 0; font-size: 0.85rem; opacity: 0.8; }
+
+/* ===== Sections ===== */
+main section { padding: 4rem 1.5rem; }
+main section > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.tinted { background: var(--parchment-dark); }
+
+.intro .lead { font-size: 1.3rem; max-width: 820px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.stat {
+  text-align: center;
+  border: 1px solid var(--brass);
+  padding: 1rem;
+  background: #fbf6e9;
+}
+.stat .num { display: block; font-family: "IM Fell English SC", serif; font-size: 2.4rem; color: var(--red); }
+.stat .label { font-size: 1rem; color: var(--muted); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: #fbf6e9;
+  border-top: 4px solid var(--navy);
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.card p { margin: 0; }
+
+.callout {
+  margin-top: 2.5rem;
+  padding: 1.5rem 2rem;
+  border-left: 6px solid var(--red);
+  background: #fbf6e9;
+}
+
+/* ===== Artwork ===== */
+.art { margin: 0; cursor: zoom-in; }
+.art img {
+  width: 100%;
+  display: block;
+  border: 8px solid #3b2a17;           /* simple "picture frame" */
+  outline: 2px solid var(--brass);
+  outline-offset: -5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.art figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; font-style: italic; }
+.art.wide { margin: 0 auto 2rem; }
+.art.wide img { max-height: 480px; object-fit: cover; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--brass);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--navy);
+}
+blockquote cite { display: block; font-size: 0.95rem; color: var(--muted); margin-top: 0.3rem; }
+
+/* ===== Thesis ===== */
+.thesis {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--navy);
+  color: var(--parchment);
+  border-left: 6px solid var(--brass);
+}
+.thesis .thesis-title { color: var(--brass); text-align: left; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.thesis .thesis-title::after { display: none; }
+.thesis p { margin: 0; font-size: 1.2rem; }
+
+/* ===== Battles intro ===== */
+.section-lead { font-size: 1.2rem; max-width: 820px; }
+.howto {
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: #fbf6e9;
+  border: 1px solid var(--brass);
+}
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.howto h4 { font-family: "IM Fell English SC", Georgia, serif; font-weight: normal; color: var(--red); font-size: 1.2rem; margin: 0 0 0.3rem; }
+.howto p { margin: 0; font-size: 1.02rem; }
+.scorecard { text-align: center; font-style: italic; color: var(--muted); }
+
+/* ===== Timeline ===== */
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.filters button, .quiz-q button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.filters button:hover { background: var(--parchment-dark); }
+.filters button.active { background: var(--navy); color: var(--parchment); }
+
+.timeline { list-style: none; padding: 0 0 0 1.5rem; border-left: 3px solid var(--navy); }
+.timeline li { position: relative; margin-bottom: 1.6rem; padding-left: 1rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.95rem;
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brass);
+  border: 2px solid var(--navy);
+}
+.timeline .date { font-weight: 600; color: var(--red); }
+.timeline .tag {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+.timeline h3 { margin: 0.1rem 0 0.2rem; }
+.timeline p { margin: 0; }
+.timeline .winner { font-size: 0.95rem; font-style: italic; color: var(--muted); margin-top: 0.3rem; }
+.timeline .commanders { font-size: 0.98rem; color: var(--muted); }
+.timeline li.win-uk::before { background: var(--red); }       /* dot color shows the winner */
+.timeline li.win-mixed::before { background: var(--parchment-dark); }
+.timeline details { margin-top: 0.4rem; }
+.timeline summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+.timeline details p { margin: 0.5rem 0 0; padding-left: 1rem; border-left: 2px solid var(--parchment-dark); }
+
+/* ===== Quiz ===== */
+#quiz-box { max-width: 760px; }
+.quiz-q { margin-bottom: 1.75rem; }
+.quiz-q p { font-weight: 600; margin: 0 0 0.5rem; }
+.quiz-q .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.quiz-q button:disabled { cursor: default; }
+.quiz-q button.right { background: #2f6b3a; color: #fff; border-color: #2f6b3a; }
+.quiz-q button.wrong { background: var(--red); color: #fff; border-color: var(--red); }
+.quiz-q .explain { font-size: 1rem; color: var(--muted); margin-top: 0.4rem; font-weight: normal; }
+.score { font-size: 1.3rem; color: var(--navy); }
+
+/* ===== Sources ===== */
+.sources { padding-left: 1.2rem; }
+.sources li { margin-bottom: 0.6rem; padding-left: 1rem; text-indent: -1rem; list-style: none; }
+.sources.small { font-size: 1rem; }
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--navy);
+  color: var(--parchment-dark);
+  font-size: 0.95rem;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 12, 18, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 95vw; max-height: 80vh; border: 6px solid #3b2a17; }
+.lightbox .lb-caption { color: var(--parchment); max-width: 800px; text-align: center; font-style: italic; }
+.lightbox .close {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2.5rem;
+  background: none;
+  border: none;
+  color: var(--parchment);
+  cursor: pointer;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 760px) {
+  body { font-size: 1.05rem; }
+  main section { padding: 3rem 1rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  #navbar { padding: 0.5rem 1rem; }
+  #navbar ul { gap: 0.2rem 0.8rem; }
+  .hero-credit { left: 1rem; text-align: center; }
+}
